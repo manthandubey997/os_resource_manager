@@ -1,0 +1,423 @@
+2026-12-01 10:10:42,445 | INFO    | main       | application started
+2026-12-01 10:10:42,694 | INFO    | bashbridge | bash preflight.sh  ok
+2026-12-01 10:10:42,695 | INFO    | scheduler  | scheduled 5 processes with FCFS: avg_wait=11.4 avg_tat=17.0
+2026-12-01 10:10:42,695 | INFO    | scheduler  | scheduled 5 processes with SJF: avg_wait=8.2 avg_tat=13.8
+2026-12-01 10:10:42,695 | INFO    | scheduler  | scheduled 5 processes with SRTF: avg_wait=6.6 avg_tat=12.2
+2026-12-01 10:10:42,695 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=14.6 avg_tat=20.2
+2026-12-01 10:10:42,695 | INFO    | scheduler  | scheduled 5 processes with Priority: avg_wait=10.6 avg_tat=16.2
+2026-12-01 10:10:42,695 | INFO    | scheduler  | scheduled 5 processes with SRTF: avg_wait=6.6 avg_tat=12.2
+2026-12-01 10:10:42,695 | INFO    | scheduler  | scheduled 5 processes with RR(q=2): avg_wait=13.0 avg_tat=18.6
+2026-12-01 10:10:42,695 | INFO    | memory     | first-fit: 4/5 placed, internal_frag=564KB, free=300KB
+2026-12-01 10:10:42,695 | INFO    | memory     | best-fit: 5/5 placed, internal_frag=438KB, free=0KB
+2026-12-01 10:10:42,695 | INFO    | memory     | worst-fit: 4/5 placed, internal_frag=764KB, free=100KB
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=3 refs=20 faults=12
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=1 refs=20 faults=20
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=1 refs=20 faults=20
+2026-12-01 10:10:42,696 | INFO    | memory     | paging OPT frames=1 refs=20 faults=20
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=2 refs=20 faults=15
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=2 refs=20 faults=17
+2026-12-01 10:10:42,696 | INFO    | memory     | paging OPT frames=2 refs=20 faults=13
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=3 refs=20 faults=15
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=3 refs=20 faults=12
+2026-12-01 10:10:42,696 | INFO    | memory     | paging OPT frames=3 refs=20 faults=9
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=4 refs=20 faults=10
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=4 refs=20 faults=8
+2026-12-01 10:10:42,696 | INFO    | memory     | paging OPT frames=4 refs=20 faults=8
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=5 refs=20 faults=9
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=5 refs=20 faults=7
+2026-12-01 10:10:42,696 | INFO    | memory     | paging OPT frames=5 refs=20 faults=7
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=6 refs=20 faults=6
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=6 refs=20 faults=6
+2026-12-01 10:10:42,696 | INFO    | memory     | paging OPT frames=6 refs=20 faults=6
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=7 refs=20 faults=6
+2026-12-01 10:10:42,696 | INFO    | memory     | paging LRU frames=7 refs=20 faults=6
+2026-12-01 10:10:42,696 | INFO    | memory     | paging OPT frames=7 refs=20 faults=6
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=3 refs=12 faults=9
+2026-12-01 10:10:42,696 | INFO    | memory     | paging FIFO frames=4 refs=12 faults=10
+2026-12-01 10:10:42,696 | INFO    | deadlock   | request granted pid_index=1 [1, 0, 2]
+2026-12-01 10:10:42,696 | WARNING | deadlock   | request not granted pid_index=0 [0, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:42,697 | WARNING | deadlock   | request not granted pid_index=2 [7, 0, 0] -> DENIED: request exceeds the process's declared maximum claim
+2026-12-01 10:10:42,697 | WARNING | deadlock   | deadlock detected among indices [1, 2, 3, 4]
+2026-12-01 10:10:42,697 | INFO    | disk       | disk FCFS head=53 dir=left requests=8 movement=640
+2026-12-01 10:10:42,697 | INFO    | disk       | disk SSTF head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:42,697 | INFO    | disk       | disk SCAN head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:42,697 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=8 movement=386
+2026-12-01 10:10:42,697 | INFO    | disk       | disk LOOK head=53 dir=left requests=8 movement=208
+2026-12-01 10:10:42,697 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=8 movement=326
+2026-12-01 10:10:42,697 | INFO    | disk       | disk SCAN head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:42,697 | INFO    | disk       | disk FCFS head=50 dir=right requests=4 movement=180
+2026-12-01 10:10:42,697 | INFO    | disk       | disk SSTF head=50 dir=right requests=4 movement=130
+2026-12-01 10:10:42,697 | INFO    | disk       | disk SCAN head=50 dir=right requests=4 movement=138
+2026-12-01 10:10:42,697 | INFO    | disk       | disk C-SCAN head=50 dir=right requests=4 movement=193
+2026-12-01 10:10:42,697 | INFO    | disk       | disk LOOK head=50 dir=right requests=4 movement=120
+2026-12-01 10:10:42,697 | INFO    | disk       | disk C-LOOK head=50 dir=right requests=4 movement=155
+2026-12-01 10:10:42,697 | INFO    | pipeline   | pipeline started: /home/claude/os_resource_manager/data/processes.csv
+2026-12-01 10:10:42,710 | INFO    | bashbridge | bash sysinfo.sh --kv ok
+2026-12-01 10:10:42,711 | INFO    | scheduler  | scheduled 5 processes with FCFS: avg_wait=11.4 avg_tat=17.0
+2026-12-01 10:10:42,711 | INFO    | scheduler  | scheduled 5 processes with SJF: avg_wait=8.2 avg_tat=13.8
+2026-12-01 10:10:42,711 | INFO    | scheduler  | scheduled 5 processes with SRTF: avg_wait=6.6 avg_tat=12.2
+2026-12-01 10:10:42,711 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=14.6 avg_tat=20.2
+2026-12-01 10:10:42,711 | INFO    | scheduler  | scheduled 5 processes with Priority: avg_wait=10.6 avg_tat=16.2
+2026-12-01 10:10:42,711 | INFO    | memory     | first-fit: 4/5 placed, internal_frag=564KB, free=300KB
+2026-12-01 10:10:42,711 | INFO    | memory     | best-fit: 5/5 placed, internal_frag=438KB, free=0KB
+2026-12-01 10:10:42,711 | INFO    | memory     | worst-fit: 4/5 placed, internal_frag=764KB, free=100KB
+2026-12-01 10:10:42,711 | INFO    | memory     | paging FIFO frames=4 refs=28 faults=9
+2026-12-01 10:10:42,711 | INFO    | memory     | paging LRU frames=4 refs=28 faults=9
+2026-12-01 10:10:42,711 | INFO    | memory     | paging OPT frames=4 refs=28 faults=8
+2026-12-01 10:10:42,712 | INFO    | disk       | disk FCFS head=53 dir=left requests=5 movement=492
+2026-12-01 10:10:42,712 | INFO    | disk       | disk SSTF head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:42,712 | INFO    | disk       | disk SCAN head=53 dir=left requests=5 movement=236
+2026-12-01 10:10:42,712 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=5 movement=353
+2026-12-01 10:10:42,712 | INFO    | disk       | disk LOOK head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:42,712 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=5 movement=293
+2026-12-01 10:10:42,809 | INFO    | pipeline   | pipeline finished
+2026-12-01 10:10:42,833 | INFO    | bashbridge | bash sysinfo.sh  ok
+2026-12-01 10:10:42,851 | INFO    | bashbridge | bash log_summary.sh  ok
+2026-12-01 10:10:42,851 | INFO    | main       | session ended by user
+2026-12-01 10:10:43,291 | INFO    | main       | application started
+2026-12-01 10:10:43,523 | INFO    | bashbridge | bash preflight.sh  ok
+2026-12-01 10:10:43,523 | WARNING | main       | validation: unknown option '99' - choose 0-8
+2026-12-01 10:10:43,523 | WARNING | main       | validation: unknown option 'abc' - choose 0-8
+2026-12-01 10:10:43,524 | WARNING | main       | validation: File not found: 'no_such_file.csv'
+2026-12-01 10:10:43,524 | WARNING | main       | validation: time quantum must be >= 1, got 0
+2026-12-01 10:10:43,524 | WARNING | main       | validation: time quantum must be a whole number, got 'abc'
+2026-12-01 10:10:43,524 | INFO    | scheduler  | scheduled 5 processes with RR(q=1): avg_wait=13.0 avg_tat=18.6
+2026-12-01 10:10:43,524 | WARNING | main       | validation: page reference[2] must be a whole number, got 'x'
+2026-12-01 10:10:43,524 | WARNING | main       | validation: frames must be >= 1, got 0
+2026-12-01 10:10:43,524 | WARNING | main       | validation: partition[1] must be >= 1, got -5
+2026-12-01 10:10:43,524 | WARNING | main       | validation: unknown process 'P9'
+2026-12-01 10:10:43,524 | WARNING | main       | validation: request needs 3 values, got 2
+2026-12-01 10:10:43,524 | WARNING | main       | validation: request[2] must be >= 0, got -1
+2026-12-01 10:10:43,525 | WARNING | main       | validation: head position must be <= 99, got 150
+2026-12-01 10:10:43,525 | WARNING | main       | validation: request[1] must be <= 99, got 500
+2026-12-01 10:10:43,525 | INFO    | main       | session ended by user
+2026-12-01 10:10:43,980 | INFO    | main       | application started
+2026-12-01 10:10:43,980 | INFO    | pipeline   | pipeline started: /home/claude/os_resource_manager/data/processes.csv
+2026-12-01 10:10:43,995 | INFO    | bashbridge | bash sysinfo.sh --kv ok
+2026-12-01 10:10:43,995 | INFO    | scheduler  | scheduled 5 processes with FCFS: avg_wait=11.4 avg_tat=17.0
+2026-12-01 10:10:43,995 | INFO    | scheduler  | scheduled 5 processes with SJF: avg_wait=8.2 avg_tat=13.8
+2026-12-01 10:10:43,995 | INFO    | scheduler  | scheduled 5 processes with SRTF: avg_wait=6.6 avg_tat=12.2
+2026-12-01 10:10:43,995 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=14.6 avg_tat=20.2
+2026-12-01 10:10:43,995 | INFO    | scheduler  | scheduled 5 processes with Priority: avg_wait=10.6 avg_tat=16.2
+2026-12-01 10:10:43,996 | INFO    | memory     | first-fit: 4/5 placed, internal_frag=564KB, free=300KB
+2026-12-01 10:10:43,996 | INFO    | memory     | best-fit: 5/5 placed, internal_frag=438KB, free=0KB
+2026-12-01 10:10:43,996 | INFO    | memory     | worst-fit: 4/5 placed, internal_frag=764KB, free=100KB
+2026-12-01 10:10:43,996 | INFO    | memory     | paging FIFO frames=4 refs=28 faults=9
+2026-12-01 10:10:43,996 | INFO    | memory     | paging LRU frames=4 refs=28 faults=9
+2026-12-01 10:10:43,996 | INFO    | memory     | paging OPT frames=4 refs=28 faults=8
+2026-12-01 10:10:43,996 | INFO    | disk       | disk FCFS head=53 dir=left requests=5 movement=492
+2026-12-01 10:10:43,996 | INFO    | disk       | disk SSTF head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:43,996 | INFO    | disk       | disk SCAN head=53 dir=left requests=5 movement=236
+2026-12-01 10:10:43,996 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=5 movement=353
+2026-12-01 10:10:43,996 | INFO    | disk       | disk LOOK head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:43,996 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=5 movement=293
+2026-12-01 10:10:44,088 | INFO    | pipeline   | pipeline finished
+2026-12-01 10:10:44,578 | INFO    | main       | application started
+2026-12-01 10:10:44,578 | INFO    | analysis   | full analysis started
+2026-12-01 10:10:44,579 | INFO    | scheduler  | scheduled 5 processes with FCFS: avg_wait=11.4 avg_tat=17.0
+2026-12-01 10:10:44,579 | INFO    | scheduler  | scheduled 5 processes with SJF: avg_wait=8.2 avg_tat=13.8
+2026-12-01 10:10:44,579 | INFO    | scheduler  | scheduled 5 processes with SRTF: avg_wait=6.6 avg_tat=12.2
+2026-12-01 10:10:44,579 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=14.6 avg_tat=20.2
+2026-12-01 10:10:44,579 | INFO    | scheduler  | scheduled 5 processes with Priority: avg_wait=10.6 avg_tat=16.2
+2026-12-01 10:10:44,579 | INFO    | scheduler  | scheduled 5 processes with FCFS: avg_wait=9.6 avg_tat=13.4
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 5 processes with SJF: avg_wait=3.2 avg_tat=7.0
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 5 processes with SRTF: avg_wait=3.2 avg_tat=7.0
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=6.4 avg_tat=10.2
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 5 processes with Priority: avg_wait=8.2 avg_tat=12.0
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 8 processes with FCFS: avg_wait=7.38 avg_tat=11.38
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 8 processes with SJF: avg_wait=4.25 avg_tat=8.25
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 8 processes with SRTF: avg_wait=3.62 avg_tat=7.62
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 8 processes with RR(q=3): avg_wait=7.88 avg_tat=11.88
+2026-12-01 10:10:44,580 | INFO    | scheduler  | scheduled 8 processes with Priority: avg_wait=6.88 avg_tat=10.88
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=1): avg_wait=13.0 avg_tat=18.6
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=2): avg_wait=13.0 avg_tat=18.6
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=14.6 avg_tat=20.2
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=4): avg_wait=13.0 avg_tat=18.6
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=5): avg_wait=12.6 avg_tat=18.2
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=6): avg_wait=13.8 avg_tat=19.4
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=7): avg_wait=15.0 avg_tat=20.6
+2026-12-01 10:10:45,006 | INFO    | scheduler  | scheduled 5 processes with RR(q=8): avg_wait=12.4 avg_tat=18.0
+2026-12-01 10:10:45,091 | INFO    | memory     | first-fit: 4/5 placed, internal_frag=564KB, free=300KB
+2026-12-01 10:10:45,091 | INFO    | memory     | best-fit: 5/5 placed, internal_frag=438KB, free=0KB
+2026-12-01 10:10:45,091 | INFO    | memory     | worst-fit: 4/5 placed, internal_frag=764KB, free=100KB
+2026-12-01 10:10:45,175 | INFO    | memory     | paging FIFO frames=1 refs=20 faults=20
+2026-12-01 10:10:45,175 | INFO    | memory     | paging FIFO frames=2 refs=20 faults=15
+2026-12-01 10:10:45,175 | INFO    | memory     | paging FIFO frames=3 refs=20 faults=15
+2026-12-01 10:10:45,175 | INFO    | memory     | paging FIFO frames=4 refs=20 faults=10
+2026-12-01 10:10:45,175 | INFO    | memory     | paging FIFO frames=5 refs=20 faults=9
+2026-12-01 10:10:45,175 | INFO    | memory     | paging FIFO frames=6 refs=20 faults=6
+2026-12-01 10:10:45,175 | INFO    | memory     | paging FIFO frames=7 refs=20 faults=6
+2026-12-01 10:10:45,175 | INFO    | memory     | paging LRU frames=1 refs=20 faults=20
+2026-12-01 10:10:45,175 | INFO    | memory     | paging LRU frames=2 refs=20 faults=17
+2026-12-01 10:10:45,175 | INFO    | memory     | paging LRU frames=3 refs=20 faults=12
+2026-12-01 10:10:45,175 | INFO    | memory     | paging LRU frames=4 refs=20 faults=8
+2026-12-01 10:10:45,175 | INFO    | memory     | paging LRU frames=5 refs=20 faults=7
+2026-12-01 10:10:45,175 | INFO    | memory     | paging LRU frames=6 refs=20 faults=6
+2026-12-01 10:10:45,175 | INFO    | memory     | paging LRU frames=7 refs=20 faults=6
+2026-12-01 10:10:45,175 | INFO    | memory     | paging OPT frames=1 refs=20 faults=20
+2026-12-01 10:10:45,176 | INFO    | memory     | paging OPT frames=2 refs=20 faults=13
+2026-12-01 10:10:45,176 | INFO    | memory     | paging OPT frames=3 refs=20 faults=9
+2026-12-01 10:10:45,176 | INFO    | memory     | paging OPT frames=4 refs=20 faults=8
+2026-12-01 10:10:45,176 | INFO    | memory     | paging OPT frames=5 refs=20 faults=7
+2026-12-01 10:10:45,176 | INFO    | memory     | paging OPT frames=6 refs=20 faults=6
+2026-12-01 10:10:45,176 | INFO    | memory     | paging OPT frames=7 refs=20 faults=6
+2026-12-01 10:10:45,259 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=14.6 avg_tat=20.2
+2026-12-01 10:10:45,259 | INFO    | memory     | paging FIFO frames=2 refs=28 faults=11
+2026-12-01 10:10:45,259 | INFO    | memory     | paging FIFO frames=3 refs=28 faults=10
+2026-12-01 10:10:45,259 | INFO    | memory     | paging FIFO frames=4 refs=28 faults=6
+2026-12-01 10:10:45,259 | INFO    | memory     | paging FIFO frames=5 refs=28 faults=6
+2026-12-01 10:10:45,259 | INFO    | memory     | paging FIFO frames=6 refs=28 faults=6
+2026-12-01 10:10:45,259 | INFO    | memory     | paging FIFO frames=7 refs=28 faults=6
+2026-12-01 10:10:45,259 | INFO    | memory     | paging FIFO frames=8 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging FIFO frames=9 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging FIFO frames=10 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=2 refs=28 faults=11
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=3 refs=28 faults=10
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=4 refs=28 faults=9
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=5 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=6 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=7 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=8 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=9 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging LRU frames=10 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=2 refs=28 faults=8
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=3 refs=28 faults=7
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=4 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=5 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=6 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=7 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=8 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=9 refs=28 faults=6
+2026-12-01 10:10:45,260 | INFO    | memory     | paging OPT frames=10 refs=28 faults=6
+2026-12-01 10:10:45,345 | INFO    | memory     | paging FIFO frames=3 refs=12 faults=9
+2026-12-01 10:10:45,345 | INFO    | memory     | paging FIFO frames=4 refs=12 faults=10
+2026-12-01 10:10:45,345 | INFO    | deadlock   | request granted pid_index=1 [1, 0, 2]
+2026-12-01 10:10:45,345 | WARNING | deadlock   | request not granted pid_index=4 [4, 0, 0] -> WAIT: resources not currently available
+2026-12-01 10:10:45,345 | WARNING | deadlock   | request not granted pid_index=0 [0, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,345 | WARNING | deadlock   | request not granted pid_index=2 [7, 0, 0] -> DENIED: request exceeds the process's declared maximum claim
+2026-12-01 10:10:45,345 | WARNING | deadlock   | deadlock detected among indices [1, 2, 3, 4]
+2026-12-01 10:10:45,346 | INFO    | disk       | disk FCFS head=53 dir=left requests=8 movement=640
+2026-12-01 10:10:45,346 | INFO    | disk       | disk SSTF head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:45,346 | INFO    | disk       | disk SCAN head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:45,346 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=8 movement=386
+2026-12-01 10:10:45,347 | INFO    | disk       | disk LOOK head=53 dir=left requests=8 movement=208
+2026-12-01 10:10:45,347 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=8 movement=326
+2026-12-01 10:10:45,347 | INFO    | disk       | disk FCFS head=53 dir=left requests=40 movement=2800
+2026-12-01 10:10:45,347 | INFO    | disk       | disk SSTF head=53 dir=left requests=40 movement=270
+2026-12-01 10:10:45,347 | INFO    | disk       | disk SCAN head=53 dir=left requests=40 movement=219
+2026-12-01 10:10:45,347 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=40 movement=397
+2026-12-01 10:10:45,347 | INFO    | disk       | disk LOOK head=53 dir=left requests=40 movement=201
+2026-12-01 10:10:45,347 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=40 movement=313
+2026-12-01 10:10:45,461 | INFO    | analysis   | full analysis finished, 9 charts
+2026-12-01 10:10:45,967 | INFO    | deadlock   | request granted pid_index=1 [1, 0, 2]
+2026-12-01 10:10:45,967 | INFO    | deadlock   | request granted pid_index=0 [0, 0, 1]
+2026-12-01 10:10:45,968 | WARNING | deadlock   | request not granted pid_index=0 [0, 0, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,968 | INFO    | deadlock   | request granted pid_index=0 [0, 1, 0]
+2026-12-01 10:10:45,968 | INFO    | deadlock   | request granted pid_index=0 [0, 1, 1]
+2026-12-01 10:10:45,968 | WARNING | deadlock   | request not granted pid_index=0 [0, 1, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,969 | INFO    | deadlock   | request granted pid_index=0 [0, 2, 0]
+2026-12-01 10:10:45,969 | INFO    | deadlock   | request granted pid_index=0 [0, 2, 1]
+2026-12-01 10:10:45,969 | WARNING | deadlock   | request not granted pid_index=0 [0, 2, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,969 | WARNING | deadlock   | request not granted pid_index=0 [0, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,970 | WARNING | deadlock   | request not granted pid_index=0 [0, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,970 | WARNING | deadlock   | request not granted pid_index=0 [0, 3, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,970 | INFO    | deadlock   | request granted pid_index=0 [1, 0, 0]
+2026-12-01 10:10:45,970 | INFO    | deadlock   | request granted pid_index=0 [1, 0, 1]
+2026-12-01 10:10:45,970 | WARNING | deadlock   | request not granted pid_index=0 [1, 0, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,971 | INFO    | deadlock   | request granted pid_index=0 [1, 1, 0]
+2026-12-01 10:10:45,971 | INFO    | deadlock   | request granted pid_index=0 [1, 1, 1]
+2026-12-01 10:10:45,971 | WARNING | deadlock   | request not granted pid_index=0 [1, 1, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,971 | INFO    | deadlock   | request granted pid_index=0 [1, 2, 0]
+2026-12-01 10:10:45,972 | INFO    | deadlock   | request granted pid_index=0 [1, 2, 1]
+2026-12-01 10:10:45,972 | WARNING | deadlock   | request not granted pid_index=0 [1, 2, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,972 | WARNING | deadlock   | request not granted pid_index=0 [1, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,972 | WARNING | deadlock   | request not granted pid_index=0 [1, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,973 | WARNING | deadlock   | request not granted pid_index=0 [1, 3, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,973 | INFO    | deadlock   | request granted pid_index=0 [2, 0, 0]
+2026-12-01 10:10:45,973 | INFO    | deadlock   | request granted pid_index=0 [2, 0, 1]
+2026-12-01 10:10:45,973 | WARNING | deadlock   | request not granted pid_index=0 [2, 0, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,973 | INFO    | deadlock   | request granted pid_index=0 [2, 1, 0]
+2026-12-01 10:10:45,974 | INFO    | deadlock   | request granted pid_index=0 [2, 1, 1]
+2026-12-01 10:10:45,974 | WARNING | deadlock   | request not granted pid_index=0 [2, 1, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,974 | INFO    | deadlock   | request granted pid_index=0 [2, 2, 0]
+2026-12-01 10:10:45,974 | INFO    | deadlock   | request granted pid_index=0 [2, 2, 1]
+2026-12-01 10:10:45,974 | WARNING | deadlock   | request not granted pid_index=0 [2, 2, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,975 | WARNING | deadlock   | request not granted pid_index=0 [2, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,975 | WARNING | deadlock   | request not granted pid_index=0 [2, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,975 | WARNING | deadlock   | request not granted pid_index=0 [2, 3, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,976 | INFO    | deadlock   | request granted pid_index=0 [3, 0, 0]
+2026-12-01 10:10:45,976 | INFO    | deadlock   | request granted pid_index=0 [3, 0, 1]
+2026-12-01 10:10:45,976 | WARNING | deadlock   | request not granted pid_index=0 [3, 0, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,976 | INFO    | deadlock   | request granted pid_index=0 [3, 1, 0]
+2026-12-01 10:10:45,976 | INFO    | deadlock   | request granted pid_index=0 [3, 1, 1]
+2026-12-01 10:10:45,977 | WARNING | deadlock   | request not granted pid_index=0 [3, 1, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,977 | INFO    | deadlock   | request granted pid_index=0 [3, 2, 0]
+2026-12-01 10:10:45,977 | INFO    | deadlock   | request granted pid_index=0 [3, 2, 1]
+2026-12-01 10:10:45,977 | WARNING | deadlock   | request not granted pid_index=0 [3, 2, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,978 | WARNING | deadlock   | request not granted pid_index=0 [3, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,978 | WARNING | deadlock   | request not granted pid_index=0 [3, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,978 | WARNING | deadlock   | request not granted pid_index=0 [3, 3, 2] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,979 | INFO    | deadlock   | request granted pid_index=1 [0, 0, 1]
+2026-12-01 10:10:45,979 | INFO    | deadlock   | request granted pid_index=1 [0, 0, 2]
+2026-12-01 10:10:45,979 | INFO    | deadlock   | request granted pid_index=1 [0, 1, 0]
+2026-12-01 10:10:45,979 | INFO    | deadlock   | request granted pid_index=1 [0, 1, 1]
+2026-12-01 10:10:45,979 | INFO    | deadlock   | request granted pid_index=1 [0, 1, 2]
+2026-12-01 10:10:45,979 | INFO    | deadlock   | request granted pid_index=1 [0, 2, 0]
+2026-12-01 10:10:45,979 | INFO    | deadlock   | request granted pid_index=1 [0, 2, 1]
+2026-12-01 10:10:45,980 | INFO    | deadlock   | request granted pid_index=1 [0, 2, 2]
+2026-12-01 10:10:45,980 | INFO    | deadlock   | request granted pid_index=1 [1, 0, 0]
+2026-12-01 10:10:45,980 | INFO    | deadlock   | request granted pid_index=1 [1, 0, 1]
+2026-12-01 10:10:45,980 | INFO    | deadlock   | request granted pid_index=1 [1, 0, 2]
+2026-12-01 10:10:45,980 | INFO    | deadlock   | request granted pid_index=1 [1, 1, 0]
+2026-12-01 10:10:45,980 | INFO    | deadlock   | request granted pid_index=1 [1, 1, 1]
+2026-12-01 10:10:45,980 | INFO    | deadlock   | request granted pid_index=1 [1, 1, 2]
+2026-12-01 10:10:45,981 | INFO    | deadlock   | request granted pid_index=1 [1, 2, 0]
+2026-12-01 10:10:45,981 | INFO    | deadlock   | request granted pid_index=1 [1, 2, 1]
+2026-12-01 10:10:45,981 | INFO    | deadlock   | request granted pid_index=1 [1, 2, 2]
+2026-12-01 10:10:45,981 | INFO    | deadlock   | request granted pid_index=2 [1, 0, 0]
+2026-12-01 10:10:45,981 | INFO    | deadlock   | request granted pid_index=2 [2, 0, 0]
+2026-12-01 10:10:45,981 | INFO    | deadlock   | request granted pid_index=2 [3, 0, 0]
+2026-12-01 10:10:45,982 | INFO    | deadlock   | request granted pid_index=3 [0, 0, 1]
+2026-12-01 10:10:45,982 | INFO    | deadlock   | request granted pid_index=3 [0, 1, 0]
+2026-12-01 10:10:45,982 | INFO    | deadlock   | request granted pid_index=3 [0, 1, 1]
+2026-12-01 10:10:45,982 | INFO    | deadlock   | request granted pid_index=4 [0, 0, 1]
+2026-12-01 10:10:45,983 | INFO    | deadlock   | request granted pid_index=4 [0, 1, 0]
+2026-12-01 10:10:45,983 | INFO    | deadlock   | request granted pid_index=4 [0, 1, 1]
+2026-12-01 10:10:45,983 | INFO    | deadlock   | request granted pid_index=4 [0, 2, 0]
+2026-12-01 10:10:45,983 | INFO    | deadlock   | request granted pid_index=4 [0, 2, 1]
+2026-12-01 10:10:45,983 | WARNING | deadlock   | request not granted pid_index=4 [0, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,984 | WARNING | deadlock   | request not granted pid_index=4 [0, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,984 | INFO    | deadlock   | request granted pid_index=4 [1, 0, 0]
+2026-12-01 10:10:45,984 | INFO    | deadlock   | request granted pid_index=4 [1, 0, 1]
+2026-12-01 10:10:45,984 | INFO    | deadlock   | request granted pid_index=4 [1, 1, 0]
+2026-12-01 10:10:45,985 | INFO    | deadlock   | request granted pid_index=4 [1, 1, 1]
+2026-12-01 10:10:45,985 | INFO    | deadlock   | request granted pid_index=4 [1, 2, 0]
+2026-12-01 10:10:45,985 | INFO    | deadlock   | request granted pid_index=4 [1, 2, 1]
+2026-12-01 10:10:45,985 | WARNING | deadlock   | request not granted pid_index=4 [1, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,985 | WARNING | deadlock   | request not granted pid_index=4 [1, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,986 | INFO    | deadlock   | request granted pid_index=4 [2, 0, 0]
+2026-12-01 10:10:45,986 | INFO    | deadlock   | request granted pid_index=4 [2, 0, 1]
+2026-12-01 10:10:45,986 | INFO    | deadlock   | request granted pid_index=4 [2, 1, 0]
+2026-12-01 10:10:45,986 | INFO    | deadlock   | request granted pid_index=4 [2, 1, 1]
+2026-12-01 10:10:45,986 | INFO    | deadlock   | request granted pid_index=4 [2, 2, 0]
+2026-12-01 10:10:45,987 | INFO    | deadlock   | request granted pid_index=4 [2, 2, 1]
+2026-12-01 10:10:45,987 | WARNING | deadlock   | request not granted pid_index=4 [2, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,987 | WARNING | deadlock   | request not granted pid_index=4 [2, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,987 | INFO    | deadlock   | request granted pid_index=4 [3, 0, 0]
+2026-12-01 10:10:45,988 | INFO    | deadlock   | request granted pid_index=4 [3, 0, 1]
+2026-12-01 10:10:45,988 | INFO    | deadlock   | request granted pid_index=4 [3, 1, 0]
+2026-12-01 10:10:45,988 | INFO    | deadlock   | request granted pid_index=4 [3, 1, 1]
+2026-12-01 10:10:45,988 | INFO    | deadlock   | request granted pid_index=4 [3, 2, 0]
+2026-12-01 10:10:45,989 | INFO    | deadlock   | request granted pid_index=4 [3, 2, 1]
+2026-12-01 10:10:45,989 | WARNING | deadlock   | request not granted pid_index=4 [3, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,989 | WARNING | deadlock   | request not granted pid_index=4 [3, 3, 1] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,990 | WARNING | deadlock   | request not granted pid_index=4 [4, 0, 0] -> WAIT: resources not currently available
+2026-12-01 10:10:45,990 | WARNING | deadlock   | request not granted pid_index=1 [9, 0, 0] -> DENIED: request exceeds the process's declared maximum claim
+2026-12-01 10:10:45,990 | WARNING | deadlock   | request not granted pid_index=0 [0, 3, 0] -> DENIED: granting would leave the system in an UNSAFE state
+2026-12-01 10:10:45,990 | INFO    | deadlock   | request granted pid_index=1 [1, 0, 2]
+2026-12-01 10:10:45,990 | WARNING | deadlock   | deadlock detected among indices [1, 2, 3, 4]
+2026-12-01 10:10:45,990 | INFO    | disk       | disk SCAN head=0 dir=right requests=1 movement=99
+2026-12-01 10:10:45,990 | INFO    | disk       | disk SSTF head=99 dir=left requests=1 movement=99
+2026-12-01 10:10:45,991 | INFO    | disk       | disk FCFS head=10 dir=left requests=1 movement=0
+2026-12-01 10:10:45,991 | INFO    | disk       | disk FCFS head=53 dir=left requests=8 movement=640
+2026-12-01 10:10:45,991 | INFO    | disk       | disk SSTF head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:45,991 | INFO    | disk       | disk SCAN head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:45,991 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=8 movement=386
+2026-12-01 10:10:45,991 | INFO    | disk       | disk LOOK head=53 dir=left requests=8 movement=208
+2026-12-01 10:10:45,991 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=8 movement=326
+2026-12-01 10:10:45,991 | INFO    | disk       | disk LOOK head=53 dir=left requests=8 movement=208
+2026-12-01 10:10:45,991 | INFO    | disk       | disk SCAN head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:45,991 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=8 movement=326
+2026-12-01 10:10:45,991 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=8 movement=386
+2026-12-01 10:10:45,991 | INFO    | disk       | disk LOOK head=53 dir=right requests=8 movement=299
+2026-12-01 10:10:45,991 | INFO    | disk       | disk SCAN head=53 dir=right requests=8 movement=331
+2026-12-01 10:10:45,991 | INFO    | disk       | disk C-LOOK head=53 dir=right requests=8 movement=322
+2026-12-01 10:10:45,991 | INFO    | disk       | disk C-SCAN head=53 dir=right requests=8 movement=382
+2026-12-01 10:10:45,991 | INFO    | disk       | disk FCFS head=53 dir=left requests=8 movement=640
+2026-12-01 10:10:45,991 | INFO    | disk       | disk SSTF head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:45,991 | INFO    | disk       | disk SCAN head=53 dir=left requests=8 movement=236
+2026-12-01 10:10:45,991 | INFO    | disk       | disk SCAN head=53 dir=right requests=8 movement=331
+2026-12-01 10:10:45,991 | INFO    | disk       | disk LOOK head=53 dir=left requests=8 movement=208
+2026-12-01 10:10:45,991 | INFO    | disk       | disk LOOK head=53 dir=right requests=8 movement=299
+2026-12-01 10:10:45,991 | INFO    | memory     | paging LRU frames=8 refs=20 faults=6
+2026-12-01 10:10:45,991 | INFO    | memory     | paging LRU frames=50 refs=20 faults=6
+2026-12-01 10:10:45,991 | INFO    | memory     | paging FIFO frames=1 refs=4 faults=4
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=2 refs=1 faults=1
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=3 refs=12 faults=9
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=4 refs=12 faults=10
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=4 refs=20 faults=8
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=1 refs=20 faults=20
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=1 refs=20 faults=20
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=1 refs=20 faults=20
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=2 refs=20 faults=13
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=2 refs=20 faults=15
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=2 refs=20 faults=17
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=3 refs=20 faults=9
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=3 refs=20 faults=15
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=3 refs=20 faults=12
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=4 refs=20 faults=8
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=4 refs=20 faults=10
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=4 refs=20 faults=8
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=5 refs=20 faults=7
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=5 refs=20 faults=9
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=5 refs=20 faults=7
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=6 refs=20 faults=6
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=6 refs=20 faults=6
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=6 refs=20 faults=6
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=7 refs=20 faults=6
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=7 refs=20 faults=6
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=7 refs=20 faults=6
+2026-12-01 10:10:45,992 | INFO    | memory     | paging FIFO frames=3 refs=20 faults=15
+2026-12-01 10:10:45,992 | INFO    | memory     | paging LRU frames=3 refs=20 faults=12
+2026-12-01 10:10:45,992 | INFO    | memory     | paging OPT frames=3 refs=20 faults=9
+2026-12-01 10:10:45,993 | INFO    | memory     | best-fit: 4/4 placed, internal_frag=433KB, free=100KB
+2026-12-01 10:10:45,993 | INFO    | memory     | best-fit: 1/1 placed, internal_frag=0KB, free=0KB
+2026-12-01 10:10:45,993 | INFO    | memory     | first-fit: 3/4 placed, internal_frag=559KB, free=400KB
+2026-12-01 10:10:45,993 | INFO    | memory     | first-fit: 0/1 placed, internal_frag=0KB, free=30KB
+2026-12-01 10:10:45,993 | INFO    | memory     | worst-fit: 3/4 placed, internal_frag=659KB, free=300KB
+2026-12-01 10:10:45,993 | INFO    | scheduler  | scheduled 2 processes with SRTF: avg_wait=0.5 avg_tat=1.5
+2026-12-01 10:10:45,993 | INFO    | scheduler  | scheduled 4 processes with RR(q=1): avg_wait=12.5 avg_tat=19.0
+2026-12-01 10:10:45,993 | INFO    | scheduler  | scheduled 4 processes with RR(q=100): avg_wait=8.75 avg_tat=15.25
+2026-12-01 10:10:45,993 | INFO    | scheduler  | scheduled 4 processes with RR(q=100): avg_wait=8.75 avg_tat=15.25
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 1 processes with FCFS: avg_wait=0.0 avg_tat=5.0
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 1 processes with SJF: avg_wait=0.0 avg_tat=5.0
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 1 processes with SRTF: avg_wait=0.0 avg_tat=5.0
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 1 processes with RR(q=3): avg_wait=0.0 avg_tat=5.0
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 1 processes with Priority: avg_wait=0.0 avg_tat=5.0
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 4 processes with FCFS: avg_wait=8.75 avg_tat=15.25
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 2 processes with FCFS: avg_wait=0.0 avg_tat=2.0
+2026-12-01 10:10:45,994 | INFO    | scheduler  | scheduled 4 processes with FCFS: avg_wait=8.75 avg_tat=15.25
+2026-12-01 10:10:45,995 | INFO    | scheduler  | scheduled 4 processes with SJF: avg_wait=7.75 avg_tat=14.25
+2026-12-01 10:10:45,995 | INFO    | scheduler  | scheduled 4 processes with SRTF: avg_wait=6.5 avg_tat=13.0
+2026-12-01 10:10:45,995 | INFO    | scheduler  | scheduled 4 processes with RR(q=2): avg_wait=12.75 avg_tat=19.25
+2026-12-01 10:10:45,995 | INFO    | scheduler  | scheduled 4 processes with Priority: avg_wait=8.75 avg_tat=15.25
+2026-12-01 10:10:45,995 | INFO    | scheduler  | scheduled 3 processes with Priority: avg_wait=1.67 avg_tat=3.67
+2026-12-01 10:10:45,995 | INFO    | scheduler  | scheduled 4 processes with SJF: avg_wait=7.75 avg_tat=14.25
+2026-12-01 10:10:45,995 | INFO    | scheduler  | scheduled 4 processes with SRTF: avg_wait=6.5 avg_tat=13.0
+2026-12-01 10:10:46,012 | INFO    | bashbridge | bash sysinfo.sh --kv ok
+2026-12-01 10:10:46,423 | INFO    | main       | application started
+2026-12-01 10:10:46,679 | INFO    | bashbridge | bash preflight.sh  ok
+2026-12-01 10:10:46,679 | WARNING | main       | validation: unknown option 'abc' - choose 0-8
+2026-12-01 10:10:46,679 | WARNING | main       | validation: unknown option '9' - choose 0-8
+2026-12-01 10:10:46,680 | WARNING | main       | validation: partition[1] must be a whole number, got 'x'
+2026-12-01 10:10:46,680 | INFO    | main       | session ended by user
+2026-12-01 10:10:46,774 | INFO    | pipeline   | pipeline started: /home/claude/os_resource_manager/data/processes.csv
+2026-12-01 10:10:46,787 | INFO    | bashbridge | bash sysinfo.sh --kv ok
+2026-12-01 10:10:46,788 | INFO    | scheduler  | scheduled 5 processes with FCFS: avg_wait=11.4 avg_tat=17.0
+2026-12-01 10:10:46,788 | INFO    | scheduler  | scheduled 5 processes with SJF: avg_wait=8.2 avg_tat=13.8
+2026-12-01 10:10:46,788 | INFO    | scheduler  | scheduled 5 processes with SRTF: avg_wait=6.6 avg_tat=12.2
+2026-12-01 10:10:46,788 | INFO    | scheduler  | scheduled 5 processes with RR(q=3): avg_wait=14.6 avg_tat=20.2
+2026-12-01 10:10:46,788 | INFO    | scheduler  | scheduled 5 processes with Priority: avg_wait=10.6 avg_tat=16.2
+2026-12-01 10:10:46,788 | INFO    | memory     | first-fit: 4/5 placed, internal_frag=564KB, free=300KB
+2026-12-01 10:10:46,788 | INFO    | memory     | best-fit: 5/5 placed, internal_frag=438KB, free=0KB
+2026-12-01 10:10:46,788 | INFO    | memory     | worst-fit: 4/5 placed, internal_frag=764KB, free=100KB
+2026-12-01 10:10:46,788 | INFO    | memory     | paging FIFO frames=4 refs=28 faults=9
+2026-12-01 10:10:46,788 | INFO    | memory     | paging LRU frames=4 refs=28 faults=9
+2026-12-01 10:10:46,789 | INFO    | memory     | paging OPT frames=4 refs=28 faults=8
+2026-12-01 10:10:46,789 | INFO    | disk       | disk FCFS head=53 dir=left requests=5 movement=492
+2026-12-01 10:10:46,789 | INFO    | disk       | disk SSTF head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:46,789 | INFO    | disk       | disk SCAN head=53 dir=left requests=5 movement=236
+2026-12-01 10:10:46,789 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=5 movement=353
+2026-12-01 10:10:46,789 | INFO    | disk       | disk LOOK head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:46,789 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=5 movement=293
+2026-12-01 10:10:46,789 | INFO    | pipeline   | pipeline finished

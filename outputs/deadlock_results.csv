@@ -1,0 +1,8 @@
+scenario,result,detail
+Initial state,SAFE,P2 -> P4 -> P5 -> P1 -> P3
+"P2 requests [1, 0, 2]",GRANTED,system stays in a safe state
+"P5 requests [4, 0, 0]",WAIT,resources not currently available
+"P1 requests [0, 3, 0]",DENIED,granting would leave the system in an UNSAFE state
+"P3 requests [7, 0, 0]",DENIED,request exceeds the process's declared maximum claim
+Detection: request_no_deadlock,NO DEADLOCK,all processes can finish
+Detection: request_deadlock,DEADLOCK,"P2, P3, P4, P5"

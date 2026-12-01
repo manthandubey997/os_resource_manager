@@ -1,0 +1,72 @@
+test_all_zero_resources_is_unsafe (test_deadlock_disk.Banker.test_all_zero_resources_is_unsafe) ... ok
+test_allocation_above_max_rejected (test_deadlock_disk.Banker.test_allocation_above_max_rejected) ... ok
+test_check_sequence (test_deadlock_disk.Banker.test_check_sequence) ... ok
+test_inputs_not_mutated (test_deadlock_disk.Banker.test_inputs_not_mutated) ... ok
+test_matches_bruteforce_oracle_for_every_request (test_deadlock_disk.Banker.test_matches_bruteforce_oracle_for_every_request)
+Independent oracle: a state is safe iff SOME ordering of processes is a safe sequence. ... ok
+test_negative_request (test_deadlock_disk.Banker.test_negative_request) ... ok
+test_ragged_matrix_rejected (test_deadlock_disk.Banker.test_ragged_matrix_rejected) ... ok
+test_request_beyond_available_waits (test_deadlock_disk.Banker.test_request_beyond_available_waits) ... ok
+test_request_beyond_max_claim_denied (test_deadlock_disk.Banker.test_request_beyond_max_claim_denied) ... ok
+test_textbook_safe_sequence (test_deadlock_disk.Banker.test_textbook_safe_sequence) ... ok
+test_unsafe_request_denied (test_deadlock_disk.Banker.test_unsafe_request_denied) ... ok
+test_valid_request_granted (test_deadlock_disk.Banker.test_valid_request_granted) ... ok
+test_wrong_vector_length (test_deadlock_disk.Banker.test_wrong_vector_length) ... ok
+test_deadlock_found (test_deadlock_disk.Detection.test_deadlock_found) ... ok
+test_no_deadlock (test_deadlock_disk.Detection.test_no_deadlock) ... ok
+test_boundary_head_at_edges (test_deadlock_disk.DiskTests.test_boundary_head_at_edges) ... ok
+test_boundary_single_request_at_head (test_deadlock_disk.DiskTests.test_boundary_single_request_at_head) ... ok
+test_every_request_is_served (test_deadlock_disk.DiskTests.test_every_request_is_served) ... ok
+test_invalid_inputs (test_deadlock_disk.DiskTests.test_invalid_inputs) ... ok
+test_look_never_worse_than_scan (test_deadlock_disk.DiskTests.test_look_never_worse_than_scan) ... ok
+test_textbook_values (test_deadlock_disk.DiskTests.test_textbook_values) ... ok
+test_frames_at_least_distinct_pages (test_memory.PagingBoundary.test_frames_at_least_distinct_pages) ... ok
+test_one_frame_every_change_faults (test_memory.PagingBoundary.test_one_frame_every_change_faults) ... ok
+test_single_reference (test_memory.PagingBoundary.test_single_reference) ... ok
+test_bad_algorithm (test_memory.PagingInvalid.test_bad_algorithm) ... ok
+test_empty_refs (test_memory.PagingInvalid.test_empty_refs) ... ok
+test_zero_frames (test_memory.PagingInvalid.test_zero_frames) ... ok
+test_belady_anomaly_for_fifo (test_memory.PagingValid.test_belady_anomaly_for_fifo) ... ok
+test_faults_plus_hits_equals_refs (test_memory.PagingValid.test_faults_plus_hits_equals_refs) ... ok
+test_opt_is_never_worse (test_memory.PagingValid.test_opt_is_never_worse) ... ok
+test_textbook_fault_counts (test_memory.PagingValid.test_textbook_fault_counts) ... ok
+test_best_fit_places_all (test_memory.Partitions.test_best_fit_places_all) ... ok
+test_exact_fit_has_no_internal_fragmentation (test_memory.Partitions.test_exact_fit_has_no_internal_fragmentation) ... ok
+test_first_fit_fails_p4 (test_memory.Partitions.test_first_fit_fails_p4) ... ok
+test_invalid_inputs (test_memory.Partitions.test_invalid_inputs) ... ok
+test_request_larger_than_every_partition (test_memory.Partitions.test_request_larger_than_every_partition) ... ok
+test_worst_fit_picks_largest (test_memory.Partitions.test_worst_fit_picks_largest) ... ok
+test_burst_of_one (test_scheduler.SchedulerBoundary.test_burst_of_one) ... ok
+test_quantum_one_and_huge (test_scheduler.SchedulerBoundary.test_quantum_one_and_huge) ... ok
+test_single_process (test_scheduler.SchedulerBoundary.test_single_process) ... ok
+test_duplicate_pids (test_scheduler.SchedulerInvalid.test_duplicate_pids) ... ok
+test_empty_process_list (test_scheduler.SchedulerInvalid.test_empty_process_list) ... ok
+test_negative_arrival_rejected (test_scheduler.SchedulerInvalid.test_negative_arrival_rejected) ... ok
+test_negative_quantum (test_scheduler.SchedulerInvalid.test_negative_quantum) ... ok
+test_text_burst_rejected (test_scheduler.SchedulerInvalid.test_text_burst_rejected) ... ok
+test_unknown_algorithm (test_scheduler.SchedulerInvalid.test_unknown_algorithm) ... ok
+test_zero_burst_rejected (test_scheduler.SchedulerInvalid.test_zero_burst_rejected) ... ok
+test_zero_quantum (test_scheduler.SchedulerInvalid.test_zero_quantum) ... ok
+test_fcfs_known_value (test_scheduler.SchedulerValid.test_fcfs_known_value) ... ok
+test_idle_gap_when_nobody_ready (test_scheduler.SchedulerValid.test_idle_gap_when_nobody_ready) ... ok
+test_invariants_all_algorithms (test_scheduler.SchedulerValid.test_invariants_all_algorithms) ... ok
+test_priority_order (test_scheduler.SchedulerValid.test_priority_order) ... ok
+test_sjf_known_value (test_scheduler.SchedulerValid.test_sjf_known_value) ... ok
+test_srtf_known_value (test_scheduler.SchedulerValid.test_srtf_known_value) ... ok
+test_bad_row_reports_line_number (test_validators_integration.FileLoaders.test_bad_row_reports_line_number) ... ok
+test_corrupt_json (test_validators_integration.FileLoaders.test_corrupt_json) ... ok
+test_header_only_csv (test_validators_integration.FileLoaders.test_header_only_csv) ... ok
+test_missing_column (test_validators_integration.FileLoaders.test_missing_column) ... ok
+test_missing_file (test_validators_integration.FileLoaders.test_missing_file) ... ok
+test_parse_int_list_variants (test_validators_integration.FileLoaders.test_parse_int_list_variants) ... ok
+test_valid_csv (test_validators_integration.FileLoaders.test_valid_csv) ... ok
+test_bash_integration (test_validators_integration.Integration.test_bash_integration) ... ok
+test_bash_missing_script (test_validators_integration.Integration.test_bash_missing_script) ... ok
+test_menu_survives_bad_input (test_validators_integration.Integration.test_menu_survives_bad_input)
+Feed garbage to the real menu: it must report errors, never crash. ... ok
+test_pipeline_runs_and_is_consistent (test_validators_integration.Integration.test_pipeline_runs_and_is_consistent) ... ok
+
+----------------------------------------------------------------------
+Ran 65 tests in 0.822s
+
+OK

@@ -1,0 +1,127 @@
+
+## 1. CPU scheduling - all algorithms on all datasets (RR quantum = 3)
+
++-------------------+-----------+----------+---------+----------+-------+------------+--------+
+| Dataset           | Algorithm | Avg wait | Avg TAT | Avg resp | CPU % | Throughput | Ctx sw |
++-------------------+-----------+----------+---------+----------+-------+------------+--------+
+| dataset_main      | FCFS      | 11.4     | 17.0    | 11.4     | 100.0 | 0.179      | 4      |
+| dataset_main      | SJF       | 8.2      | 13.8    | 8.2      | 100.0 | 0.179      | 4      |
+| dataset_main      | SRTF      | 6.6      | 12.2    | 4.4      | 100.0 | 0.179      | 5      |
+| dataset_main      | RR        | 14.6     | 20.2    | 4.6      | 100.0 | 0.179      | 10     |
+| dataset_main      | Priority  | 10.6     | 16.2    | 10.6     | 100.0 | 0.179      | 4      |
+| dataset_burst     | FCFS      | 9.6      | 13.4    | 9.6      | 100.0 | 0.263      | 4      |
+| dataset_burst     | SJF       | 3.2      | 7.0     | 3.2      | 100.0 | 0.263      | 4      |
+| dataset_burst     | SRTF      | 3.2      | 7.0     | 3.2      | 100.0 | 0.263      | 4      |
+| dataset_burst     | RR        | 6.4      | 10.2    | 4.0      | 100.0 | 0.263      | 7      |
+| dataset_burst     | Priority  | 8.2      | 12.0    | 8.2      | 100.0 | 0.263      | 4      |
+| dataset_staggered | FCFS      | 7.38     | 11.38   | 7.38     | 100.0 | 0.25       | 7      |
+| dataset_staggered | SJF       | 4.25     | 8.25    | 4.25     | 100.0 | 0.25       | 7      |
+| dataset_staggered | SRTF      | 3.62     | 7.62    | 2.62     | 100.0 | 0.25       | 10     |
+| dataset_staggered | RR        | 7.88     | 11.88   | 4.5      | 100.0 | 0.25       | 12     |
+| dataset_staggered | Priority  | 6.88     | 10.88   | 6.88     | 100.0 | 0.25       | 7      |
++-------------------+-----------+----------+---------+----------+-------+------------+--------+
+
+Round Robin quantum sweep (dataset_main):
++---------+----------+---------+----------+--------+
+| Quantum | Avg wait | Avg TAT | Avg resp | Ctx sw |
++---------+----------+---------+----------+--------+
+| 1       | 13.0     | 18.6    | 1.2      | 25     |
+| 2       | 13.0     | 18.6    | 2.8      | 13     |
+| 3       | 14.6     | 20.2    | 4.6      | 10     |
+| 4       | 13.0     | 18.6    | 6.0      | 8      |
+| 5       | 12.6     | 18.2    | 7.4      | 6      |
+| 6       | 13.8     | 19.4    | 8.6      | 6      |
+| 7       | 15.0     | 20.6    | 9.8      | 6      |
+| 8       | 12.4     | 18.0    | 11.0     | 5      |
++---------+----------+---------+----------+--------+
+
+## 2a. Partition allocation (partitions = [100, 500, 200, 300, 600] KB)
+
++-----------+--------+--------+------------------+----------------------+--------+
+| Strategy  | Placed | Failed | Internal frag KB | Unused partitions KB | Util % |
++-----------+--------+--------+------------------+----------------------+--------+
+| first-fit | 4      | P4     | 564              | 300                  | 49.2   |
+| best-fit  | 5      | -      | 438              | 0                    | 74.2   |
+| worst-fit | 4      | P4     | 764              | 100                  | 49.2   |
++-----------+--------+--------+------------------+----------------------+--------+
+
+## 2b. Page replacement vs number of frames
+
+Reference string: 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
++--------+------+-----+-----+
+| Frames | FIFO | LRU | OPT |
++--------+------+-----+-----+
+| 1      | 20   | 20  | 20  |
+| 2      | 15   | 17  | 13  |
+| 3      | 15   | 12  | 9   |
+| 4      | 10   | 8   | 8   |
+| 5      | 9    | 7   | 7   |
+| 6      | 6    | 6   | 6   |
+| 7      | 6    | 6   | 6   |
++--------+------+-----+-----+
+
+Workload-driven reference string (RR schedule of dataset_main, 28 references):
++--------+------+-----+-----+
+| Frames | FIFO | LRU | OPT |
++--------+------+-----+-----+
+| 2      | 11   | 11  | 8   |
+| 3      | 10   | 10  | 7   |
+| 4      | 6    | 9   | 6   |
+| 5      | 6    | 6   | 6   |
+| 6      | 6    | 6   | 6   |
+| 7      | 6    | 6   | 6   |
+| 8      | 6    | 6   | 6   |
+| 9      | 6    | 6   | 6   |
+| 10     | 6    | 6   | 6   |
++--------+------+-----+-----+
+
+Belady's anomaly check (reference string 1 2 3 4 1 2 5 1 2 3 4 5):
+FIFO with 3 frames = 9 faults, with 4 frames = 10 faults
+
+## 3. Deadlock handling
+
++--------------------------------+-------------+------------------------------------------------------+
+| Scenario                       | Result      | Detail                                               |
++--------------------------------+-------------+------------------------------------------------------+
+| Initial state                  | SAFE        | P2 -> P4 -> P5 -> P1 -> P3                           |
+| P2 requests [1, 0, 2]          | GRANTED     | system stays in a safe state                         |
+| P5 requests [4, 0, 0]          | WAIT        | resources not currently available                    |
+| P1 requests [0, 3, 0]          | DENIED      | granting would leave the system in an UNSAFE state   |
+| P3 requests [7, 0, 0]          | DENIED      | request exceeds the process's declared maximum claim |
+| Detection: request_no_deadlock | NO DEADLOCK | all processes can finish                             |
+| Detection: request_deadlock    | DEADLOCK    | P2, P3, P4, P5                                       |
++--------------------------------+-------------+------------------------------------------------------+
+
+## 4. Disk scheduling
+
+Head = 53, cylinders = 200, initial direction = left
++-----------------------+-----------+---------------+----------+
+| Request set           | Algorithm | Head movement | Avg seek |
++-----------------------+-----------+---------------+----------+
+| textbook (8 requests) | FCFS      | 640           | 80.0     |
+| textbook (8 requests) | SSTF      | 236           | 29.5     |
+| textbook (8 requests) | SCAN      | 236           | 29.5     |
+| textbook (8 requests) | C-SCAN    | 386           | 48.25    |
+| textbook (8 requests) | LOOK      | 208           | 26.0     |
+| textbook (8 requests) | C-LOOK    | 326           | 40.75    |
+| random (40 requests)  | FCFS      | 2800          | 70.0     |
+| random (40 requests)  | SSTF      | 270           | 6.75     |
+| random (40 requests)  | SCAN      | 219           | 5.47     |
+| random (40 requests)  | C-SCAN    | 397           | 9.93     |
+| random (40 requests)  | LOOK      | 201           | 5.03     |
+| random (40 requests)  | C-LOOK    | 313           | 7.83     |
++-----------------------+-----------+---------------+----------+
+
+## Technical observations (generated from the results above)
+
+- dataset_main: lowest average waiting = SRTF (6.6), highest = RR (14.6); best response time = SRTF (4.4).
+- dataset_burst: lowest average waiting = SJF (3.2), highest = FCFS (9.6); best response time = SJF (3.2).
+- dataset_staggered: lowest average waiting = SRTF (3.62), highest = RR (7.88); best response time = SRTF (2.62).
+- Classic string, 3 frames: FIFO=15, LRU=12, OPT=9 faults (OPT is the lower bound).
+- Belady's anomaly: FIFO gives 9 faults with 3 frames but 10 with 4 frames - more memory, more faults.
+- Best partition strategy by processes placed: first-fit=4, best-fit=5, worst-fit=4.
+- Banker's algorithm grants only requests that keep the system safe; detection finds the circular wait among the processes listed above.
+- textbook (8 requests): least movement = LOOK (208), most = FCFS (640).
+- random (40 requests): least movement = LOOK (201), most = FCFS (2800).
+
+Charts saved in outputs/charts/ (9 files); CSVs saved in outputs/.

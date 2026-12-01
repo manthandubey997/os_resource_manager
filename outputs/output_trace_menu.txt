@@ -1,0 +1,536 @@
+Preflight (scripts/preflight.sh): passed
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 1
+
+----------------------------------------------------------------------
+ PROCESS SCHEDULING
+----------------------------------------------------------------------
+Dataset CSV [Enter = data/processes.csv, or type 'manual']: 
++-----+---------+-------+----------+
+| PID | Arrival | Burst | Priority |
++-----+---------+-------+----------+
+| P1  | 0       | 8     | 3        |
+| P2  | 1       | 4     | 1        |
+| P3  | 2       | 9     | 4        |
+| P4  | 3       | 5     | 2        |
+| P5  | 4       | 2     | 5        |
++-----+---------+-------+----------+
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 6
+Time quantum [Enter = 3]: 
++-----------+----------+---------+----------+-------+------------+--------+
+| Algorithm | Avg wait | Avg TAT | Avg resp | CPU % | Throughput | Ctx sw |
++-----------+----------+---------+----------+-------+------------+--------+
+| FCFS      | 11.4     | 17.0    | 11.4     | 100.0 | 0.179      | 4      |
+| SJF       | 8.2      | 13.8    | 8.2      | 100.0 | 0.179      | 4      |
+| SRTF      | 6.6      | 12.2    | 4.4      | 100.0 | 0.179      | 5      |
+| RR        | 14.6     | 20.2    | 4.6      | 100.0 | 0.179      | 10     |
+| Priority  | 10.6     | 16.2    | 10.6     | 100.0 | 0.179      | 4      |
++-----------+----------+---------+----------+-------+------------+--------+
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 3
+
+SRTF Gantt chart:
+| P1 | P2 | P5 | P4 | P1 | P3 |
+0    1    5    7    12   19   28
+
++-----+-------+--------+---------+------------+----------+
+| PID | Start | Finish | Waiting | Turnaround | Response |
++-----+-------+--------+---------+------------+----------+
+| P1  | 0     | 19     | 11      | 19         | 0        |
+| P2  | 1     | 5      | 0       | 4          | 0        |
+| P3  | 19    | 28     | 17      | 26         | 17       |
+| P4  | 7     | 12     | 4       | 9          | 4        |
+| P5  | 5     | 7      | 1       | 3          | 1        |
++-----+-------+--------+---------+------------+----------+
+Avg waiting=6.6  Avg turnaround=12.2  Avg response=4.4  CPU util=100.0%  Context switches=5
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 4
+Time quantum [Enter = 3]: 2
+
+RR Gantt chart:
+| P1 | P2 | P3 | P1 | P4 | P5 | P2 | P3 | P1 | P4 | P3 | P1 | P4 | P3 |
+0    2    4    6    8    10   12   14   16   18   20   22   24   25   28
+
++-----+-------+--------+---------+------------+----------+
+| PID | Start | Finish | Waiting | Turnaround | Response |
++-----+-------+--------+---------+------------+----------+
+| P1  | 0     | 24     | 16      | 24         | 0        |
+| P2  | 2     | 14     | 9       | 13         | 1        |
+| P3  | 4     | 28     | 17      | 26         | 2        |
+| P4  | 8     | 25     | 17      | 22         | 5        |
+| P5  | 10    | 12     | 6       | 8          | 6        |
++-----+-------+--------+---------+------------+----------+
+Avg waiting=13.0  Avg turnaround=18.6  Avg response=2.8  CPU util=100.0%  Context switches=13
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 2
+
+----------------------------------------------------------------------
+ MEMORY MANAGEMENT
+----------------------------------------------------------------------
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 1
+Partition sizes in KB [Enter = [100, 500, 200, 300, 600]]: 
+Process sizes in KB [Enter = from data/processes.csv]: 
++-----------+-------------------------------------------------------+--------+------------------+
+| Strategy  | Placement                                             | Failed | Internal frag KB |
++-----------+-------------------------------------------------------+--------+------------------+
+| first-fit | P1->500KB, P2->600KB, P3->200KB, P5->100KB            | P4     | 564              |
+| best-fit  | P1->300KB, P2->500KB, P3->200KB, P4->600KB, P5->100KB | -      | 438              |
+| worst-fit | P1->600KB, P2->500KB, P3->300KB, P5->200KB            | P4     | 764              |
++-----------+-------------------------------------------------------+--------+------------------+
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 2
+Reference string [Enter = data/page_refs.txt]: 
+Number of frames [Enter = 3]: 3
+Algorithm FIFO / LRU / OPT [Enter = FIFO]: LRU
++------+------+--------+--------+---------+
+| Step | Page | Frames | Result | Evicted |
++------+------+--------+--------+---------+
+| 1    | 7    | 7      | FAULT  | -       |
+| 2    | 0    | 7 0    | FAULT  | -       |
+| 3    | 1    | 7 0 1  | FAULT  | -       |
+| 4    | 2    | 2 0 1  | FAULT  | 7       |
+| 5    | 0    | 2 0 1  | hit    | -       |
+| 6    | 3    | 2 0 3  | FAULT  | 1       |
+| 7    | 0    | 2 0 3  | hit    | -       |
+| 8    | 4    | 4 0 3  | FAULT  | 2       |
+| 9    | 2    | 4 0 2  | FAULT  | 3       |
+| 10   | 3    | 4 3 2  | FAULT  | 0       |
+| 11   | 0    | 0 3 2  | FAULT  | 4       |
+| 12   | 3    | 0 3 2  | hit    | -       |
+| 13   | 2    | 0 3 2  | hit    | -       |
+| 14   | 1    | 1 3 2  | FAULT  | 0       |
+| 15   | 2    | 1 3 2  | hit    | -       |
+| 16   | 0    | 1 0 2  | FAULT  | 3       |
+| 17   | 1    | 1 0 2  | hit    | -       |
+| 18   | 7    | 1 0 7  | FAULT  | 2       |
+| 19   | 0    | 1 0 7  | hit    | -       |
+| 20   | 1    | 1 0 7  | hit    | -       |
++------+------+--------+--------+---------+
+LRU: 12 faults, 8 hits, fault rate 60.0%
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 3
++--------+------+-----+-----+
+| Frames | FIFO | LRU | OPT |
++--------+------+-----+-----+
+| 1      | 20   | 20  | 20  |
+| 2      | 15   | 17  | 13  |
+| 3      | 15   | 12  | 9   |
+| 4      | 10   | 8   | 8   |
+| 5      | 9    | 7   | 7   |
+| 6      | 6    | 6   | 6   |
+| 7      | 6    | 6   | 6   |
++--------+------+-----+-----+
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 4
+FIFO with 3 frames: 9 faults
+FIFO with 4 frames: 10 faults
+More frames gave MORE faults -> Belady's anomaly (FIFO only; LRU/OPT are stack algorithms).
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 3
+
+----------------------------------------------------------------------
+ DEADLOCK HANDLING
+----------------------------------------------------------------------
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 1
++-----+------------+-----------+-----------+
+| PID | Allocation | Max       | Need      |
++-----+------------+-----------+-----------+
+| P1  | [0, 1, 0]  | [7, 5, 3] | [7, 4, 3] |
+| P2  | [2, 0, 0]  | [3, 2, 2] | [1, 2, 2] |
+| P3  | [3, 0, 2]  | [9, 0, 2] | [6, 0, 0] |
+| P4  | [2, 1, 1]  | [2, 2, 2] | [0, 1, 1] |
+| P5  | [0, 0, 2]  | [4, 3, 3] | [4, 3, 1] |
++-----+------------+-----------+-----------+
+Available: [3, 3, 2]
+  run P2 (need [1, 2, 2] <= work) -> work becomes [5, 3, 2]
+  run P4 (need [0, 1, 1] <= work) -> work becomes [7, 4, 3]
+  run P5 (need [4, 3, 1] <= work) -> work becomes [7, 4, 5]
+  run P1 (need [7, 4, 3] <= work) -> work becomes [7, 5, 5]
+  run P3 (need [6, 0, 0] <= work) -> work becomes [10, 5, 7]
+SAFE, sequence: P2 -> P4 -> P5 -> P1 -> P3
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 2
+Process ids: P1, P2, P3, P4, P5
+Process id: P2
+Request vector (3 values): 1 0 2
+GRANTED: system stays in a safe state  (safe sequence: P2 -> P4 -> P5 -> P1 -> P3)
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 2
+Process ids: P1, P2, P3, P4, P5
+Process id: P1
+Request vector (3 values): 0 3 0
+DENIED: granting would leave the system in an UNSAFE state
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 2
+Process ids: P1, P2, P3, P4, P5
+Process id: P3
+Request vector (3 values): 7 0 0
+DENIED: request exceeds the process's declared maximum claim
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 3
+request_no_deadlock   : no deadlock
+request_deadlock      : DEADLOCK among P2, P3, P4, P5
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 4
+
+----------------------------------------------------------------------
+ STORAGE / DISK SCHEDULING
+----------------------------------------------------------------------
+  1) Compare all algorithms (sample data)
+  2) Show head path for one algorithm
+  3) Enter custom request queue
+  0) Back
+Choice: 1
+Head=53  cylinders=200  direction=left  requests=[98, 183, 37, 122, 14, 124, 65, 67]
++-----------+----------------+----------+
+| Algorithm | Total movement | Avg seek |
++-----------+----------------+----------+
+| FCFS      | 640            | 80.0     |
+| SSTF      | 236            | 29.5     |
+| SCAN      | 236            | 29.5     |
+| C-SCAN    | 386            | 48.25    |
+| LOOK      | 208            | 26.0     |
+| C-LOOK    | 326            | 40.75    |
++-----------+----------------+----------+
+  1) Compare all algorithms (sample data)
+  2) Show head path for one algorithm
+  3) Enter custom request queue
+  0) Back
+Choice: 2
+Algorithm FCFS/SSTF/SCAN/C-SCAN/LOOK/C-LOOK: SCAN
+Path: 53 -> 37 -> 14 -> 0 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183
+Total head movement = 236 cylinders
+  1) Compare all algorithms (sample data)
+  2) Show head path for one algorithm
+  3) Enter custom request queue
+  0) Back
+Choice: 3
+Disk size (cylinders): 100
+Head position: 50
+Requests (space separated): 10 90 45 60
+Direction left/right [left]: right
++-----------+----------------+----------+
+| Algorithm | Total movement | Avg seek |
++-----------+----------------+----------+
+| FCFS      | 180            | 45.0     |
+| SSTF      | 130            | 32.5     |
+| SCAN      | 138            | 34.5     |
+| C-SCAN    | 193            | 48.25    |
+| LOOK      | 120            | 30.0     |
+| C-LOOK    | 155            | 38.75    |
++-----------+----------------+----------+
+  1) Compare all algorithms (sample data)
+  2) Show head path for one algorithm
+  3) Enter custom request queue
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 5
+
+----------------------------------------------------------------------
+ INTEGRATED PIPELINE
+----------------------------------------------------------------------
+Round Robin quantum [Enter = 3]: 
+
+==============================================================================
+ STAGE 0  Host snapshot (Bash: scripts/sysinfo.sh)
+==============================================================================
+Host vm | 2 CPU cores | 8023 MB RAM | disk 29% used
+
+Workload: processes.csv (5 processes)
++-----+---------+-------+----------+--------+----------+
+| PID | Arrival | Burst | Priority | Mem KB | Disk cyl |
++-----+---------+-------+----------+--------+----------+
+| P1  | 0       | 8     | 3        | 212    | 98       |
+| P2  | 1       | 4     | 1        | 417    | 183      |
+| P3  | 2       | 9     | 4        | 112    | 37       |
+| P4  | 3       | 5     | 2        | 426    | 122      |
+| P5  | 4       | 2     | 5        | 95     | 14       |
++-----+---------+-------+----------+--------+----------+
+
+==============================================================================
+ STAGE 1  Process scheduling
+==============================================================================
++-----------+----------+---------+----------+-------+--------+
+| Algorithm | Avg wait | Avg TAT | Avg resp | CPU % | Ctx sw |
++-----------+----------+---------+----------+-------+--------+
+| FCFS      | 11.4     | 17.0    | 11.4     | 100.0 | 4      |
+| SJF       | 8.2      | 13.8    | 8.2      | 100.0 | 4      |
+| SRTF      | 6.6      | 12.2    | 4.4      | 100.0 | 5      |
+| RR        | 14.6     | 20.2    | 4.6      | 100.0 | 10     |
+| Priority  | 10.6     | 16.2    | 10.6     | 100.0 | 4      |
++-----------+----------+---------+----------+-------+--------+
+
+Selected for the rest of the pipeline: SRTF (lowest average waiting time)
+| P1 | P2 | P5 | P4 | P1 | P3 |
+0    1    5    7    12   19   28
+
+==============================================================================
+ STAGE 2  Memory management
+==============================================================================
+Partitions (KB): [100, 500, 200, 300, 600]
++-----------+--------+--------+------------------+--------+
+| Strategy  | Placed | Failed | Internal frag KB | Util % |
++-----------+--------+--------+------------------+--------+
+| first-fit | 4/5    | P4     | 564              | 49.2   |
+| best-fit  | 5/5    | -      | 438              | 74.2   |
+| worst-fit | 4/5    | P4     | 764              | 49.2   |
++-----------+--------+--------+------------------+--------+
+
+Page-reference string built from the SRTF schedule (28 references, 64 KB pages), 4 frames:
++-----------+-------------+------+--------------+
+| Algorithm | Page faults | Hits | Fault rate % |
++-----------+-------------+------+--------------+
+| FIFO      | 9           | 19   | 32.1         |
+| LRU       | 9           | 19   | 32.1         |
+| OPT       | 8           | 20   | 28.6         |
++-----------+-------------+------+--------------+
+
+==============================================================================
+ STAGE 3  Deadlock handling (Banker's algorithm)
+==============================================================================
+System state: SAFE   safe sequence: P2 -> P4 -> P5 -> P1 -> P3
+CPU order P1 -> P2 -> P5 -> P4 -> P3 is NOT a safe resource sequence
+
+==============================================================================
+ STAGE 4  Storage / disk scheduling
+==============================================================================
+I/O requests (cylinders, in process completion order): [183, 14, 122, 98, 37]
+Head starts at 53, disk has 200 cylinders, direction: left
++-----------+---------------------+----------+
+| Algorithm | Total head movement | Avg seek |
++-----------+---------------------+----------+
+| FCFS      | 492                 | 98.4     |
+| SSTF      | 208                 | 41.6     |
+| SCAN      | 236                 | 47.2     |
+| C-SCAN    | 353                 | 70.6     |
+| LOOK      | 208                 | 41.6     |
+| C-LOOK    | 293                 | 58.6     |
++-----------+---------------------+----------+
+Least head movement: SSTF (208 cylinders)
+
+==============================================================================
+ STAGE 5  Final report
+==============================================================================
+CPU      : SRTF, avg wait 6.6, avg turnaround 12.2
+Memory   : best partition strategy places 5/5 processes; fewest page faults = 8 (OPT)
+Deadlock : safe state
+Disk     : SSTF with 208 cylinders of head movement
+
+Saved: outputs/pipeline_summary.json, outputs/charts/pipeline_gantt.png
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 7
+
+----------------------------------------------------------------------
+ SYSTEM SNAPSHOT (Bash)
+----------------------------------------------------------------------
+Host            : vm
+CPU cores       : 2   (load avg 1m: 0.02)
+Memory (MB)     : total=8023 used=552 free=7428
+Root disk used  : 29%
+Top 5 processes by memory:
+  PID COMMAND         %CPU %MEM
+   82 claude           1.4  3.7
+  571 python3         62.8  0.9
+  206 environment-man  0.0  0.4
+   90 rclone-filestor  0.0  0.3
+    1 process_api      0.0  0.0
+
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 8
+
+----------------------------------------------------------------------
+ ACTIVITY LOG SUMMARY (Bash)
+----------------------------------------------------------------------
+Total entries : 74
+INFO          : 71
+WARNING       : 3
+ERROR         : 0
+Entries per module:
+  bashbridge   3
+  deadlock     4
+  disk         19
+  main         1
+  memory       33
+  pipeline     2
+  scheduler    12
+Last 8 entries:
+2026-12-01 10:10:42,712 | INFO    | disk       | disk FCFS head=53 dir=left requests=5 movement=492
+2026-12-01 10:10:42,712 | INFO    | disk       | disk SSTF head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:42,712 | INFO    | disk       | disk SCAN head=53 dir=left requests=5 movement=236
+2026-12-01 10:10:42,712 | INFO    | disk       | disk C-SCAN head=53 dir=left requests=5 movement=353
+2026-12-01 10:10:42,712 | INFO    | disk       | disk LOOK head=53 dir=left requests=5 movement=208
+2026-12-01 10:10:42,712 | INFO    | disk       | disk C-LOOK head=53 dir=left requests=5 movement=293
+2026-12-01 10:10:42,809 | INFO    | pipeline   | pipeline finished
+2026-12-01 10:10:42,833 | INFO    | bashbridge | bash sysinfo.sh  ok
+
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 0
+Goodbye.

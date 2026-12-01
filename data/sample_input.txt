@@ -1,0 +1,72 @@
+# Scripted menu session (valid inputs). Lines starting with '#' are stripped by scripts/run_demo.sh.
+# A blank line means "press Enter" (accept the default).
+# ---------------- 1. Process scheduling ----------------
+1
+# dataset: default data/processes.csv
+
+# compare all algorithms
+6
+# quantum: default 3
+
+# SRTF single run (Gantt + per-process table)
+3
+# Round Robin with quantum 2
+4
+2
+# back
+0
+# ---------------- 2. Memory management ----------------
+2
+# contiguous allocation, default partitions + default process sizes
+1
+
+
+# page replacement trace, default refs, 3 frames, LRU
+2
+
+3
+LRU
+# page faults vs frames
+3
+# Belady's anomaly
+4
+0
+# ---------------- 3. Deadlock handling ----------------
+3
+# safety check
+1
+# request granted
+2
+P2
+1 0 2
+# request denied (unsafe state)
+2
+P1
+0 3 0
+# request denied (exceeds declared maximum)
+2
+P3
+7 0 0
+# deadlock detection demo
+3
+0
+# ---------------- 4. Storage ----------------
+4
+1
+# head path for SCAN
+2
+SCAN
+# custom queue: 100 cylinders, head 50, direction right
+3
+100
+50
+10 90 45 60
+right
+0
+# ---------------- 5. Integrated pipeline ----------------
+5
+
+# ---------------- 7/8. Bash integration ----------------
+7
+8
+0

@@ -1,0 +1,286 @@
+Preflight (scripts/preflight.sh): passed
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 99
+  [!] Invalid input: unknown option '99' - choose 0-8
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: abc
+  [!] Invalid input: unknown option 'abc' - choose 0-8
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 1
+
+----------------------------------------------------------------------
+ PROCESS SCHEDULING
+----------------------------------------------------------------------
+Dataset CSV [Enter = data/processes.csv, or type 'manual']: no_such_file.csv
+  [!] Invalid input: File not found: 'no_such_file.csv'
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 1
+
+----------------------------------------------------------------------
+ PROCESS SCHEDULING
+----------------------------------------------------------------------
+Dataset CSV [Enter = data/processes.csv, or type 'manual']: 
++-----+---------+-------+----------+
+| PID | Arrival | Burst | Priority |
++-----+---------+-------+----------+
+| P1  | 0       | 8     | 3        |
+| P2  | 1       | 4     | 1        |
+| P3  | 2       | 9     | 4        |
+| P4  | 3       | 5     | 2        |
+| P5  | 4       | 2     | 5        |
++-----+---------+-------+----------+
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 4
+Time quantum [Enter = 3]: 0
+  [!] Invalid input: time quantum must be >= 1, got 0
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 4
+Time quantum [Enter = 3]: abc
+  [!] Invalid input: time quantum must be a whole number, got 'abc'
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 4
+Time quantum [Enter = 3]: 1
+
+RR Gantt chart:
+| P1 | P2 | P1 | P3 | P2 | P4 | P1 | P5 | P3 | P2 | P4 | P1 | P5 | P3 | P2 |
+0    1    2    3    4    5    6    7    8    9    10   11   12   13   14   15
+| P4 | P1 | P3 | P4 | P1 | P3 | P4 | P1 | P3 | P1 | P3 |
+15   16   17   18   19   20   21   22   23   24   25   28
+
++-----+-------+--------+---------+------------+----------+
+| PID | Start | Finish | Waiting | Turnaround | Response |
++-----+-------+--------+---------+------------+----------+
+| P1  | 0     | 25     | 17      | 25         | 0        |
+| P2  | 1     | 15     | 10      | 14         | 0        |
+| P3  | 3     | 28     | 17      | 26         | 1        |
+| P4  | 5     | 22     | 14      | 19         | 2        |
+| P5  | 7     | 13     | 7       | 9          | 3        |
++-----+-------+--------+---------+------------+----------+
+Avg waiting=13.0  Avg turnaround=18.6  Avg response=1.2  CPU util=100.0%  Context switches=25
+  1) FCFS
+  2) SJF
+  3) SRTF
+  4) RR
+  5) Priority
+  6) Compare all
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 2
+
+----------------------------------------------------------------------
+ MEMORY MANAGEMENT
+----------------------------------------------------------------------
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 2
+Reference string [Enter = data/page_refs.txt]: 1 2 x
+  [!] Invalid input: page reference[2] must be a whole number, got 'x'
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 2
+Reference string [Enter = data/page_refs.txt]: 
+Number of frames [Enter = 3]: 0
+  [!] Invalid input: frames must be >= 1, got 0
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 1
+Partition sizes in KB [Enter = [100, 500, 200, 300, 600]]: 100 -5
+  [!] Invalid input: partition[1] must be >= 1, got -5
+  1) Contiguous allocation (first / best / worst fit)
+  2) Page replacement step-by-step trace
+  3) Page faults vs number of frames
+  4) Belady's anomaly demo
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 3
+
+----------------------------------------------------------------------
+ DEADLOCK HANDLING
+----------------------------------------------------------------------
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 2
+Process ids: P1, P2, P3, P4, P5
+Process id: P9
+  [!] Invalid input: unknown process 'P9'
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 2
+Process ids: P1, P2, P3, P4, P5
+Process id: P1
+Request vector (3 values): 1 2
+  [!] Invalid input: request needs 3 values, got 2
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 2
+Process ids: P1, P2, P3, P4, P5
+Process id: P1
+Request vector (3 values): 0 0 -1
+  [!] Invalid input: request[2] must be >= 0, got -1
+  1) Safety check (Banker's algorithm)
+  2) Make a resource request
+  3) Deadlock detection demo
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 4
+
+----------------------------------------------------------------------
+ STORAGE / DISK SCHEDULING
+----------------------------------------------------------------------
+  1) Compare all algorithms (sample data)
+  2) Show head path for one algorithm
+  3) Enter custom request queue
+  0) Back
+Choice: 3
+Disk size (cylinders): 100
+Head position: 150
+  [!] Invalid input: head position must be <= 99, got 150
+  1) Compare all algorithms (sample data)
+  2) Show head path for one algorithm
+  3) Enter custom request queue
+  0) Back
+Choice: 3
+Disk size (cylinders): 100
+Head position: 10
+Requests (space separated): 5 500
+  [!] Invalid input: request[1] must be <= 99, got 500
+  1) Compare all algorithms (sample data)
+  2) Show head path for one algorithm
+  3) Enter custom request queue
+  0) Back
+Choice: 0
+
+======================================================================
+   MiniOS RESOURCE MANAGER
+======================================================================
+  1) Process scheduling
+  2) Memory management
+  3) Deadlock handling (Banker's)
+  4) Storage / disk scheduling
+  5) Integrated pipeline (all modules, one workload)
+  6) Analysis & charts (all datasets)
+  7) System snapshot (Bash)
+  8) Activity log summary (Bash)
+  0) Exit
+Select: 0
+Goodbye.

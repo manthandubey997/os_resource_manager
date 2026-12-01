@@ -1,0 +1,13 @@
+set,algorithm,movement,avg_seek
+textbook (8 requests),FCFS,640,80.0
+textbook (8 requests),SSTF,236,29.5
+textbook (8 requests),SCAN,236,29.5
+textbook (8 requests),C-SCAN,386,48.25
+textbook (8 requests),LOOK,208,26.0
+textbook (8 requests),C-LOOK,326,40.75
+random (40 requests),FCFS,2800,70.0
+random (40 requests),SSTF,270,6.75
+random (40 requests),SCAN,219,5.47
+random (40 requests),C-SCAN,397,9.93
+random (40 requests),LOOK,201,5.03
+random (40 requests),C-LOOK,313,7.83

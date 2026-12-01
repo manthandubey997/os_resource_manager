@@ -1,0 +1,51 @@
+# Scripted menu session with INVALID and BOUNDARY inputs (shows validation + error handling).
+# ---- invalid main-menu choices
+99
+abc
+# ---- scheduling: missing file
+1
+no_such_file.csv
+# ---- scheduling: bad quantum values (0 and text)
+1
+
+4
+0
+4
+abc
+# boundary: quantum = 1 is the smallest legal value
+4
+1
+0
+# ---- memory: bad reference string, 0 frames, negative partition
+2
+2
+1 2 x
+2
+
+0
+1
+100 -5
+0
+# ---- deadlock: unknown process, wrong vector length, negative value
+3
+2
+P9
+2
+P1
+1 2
+2
+P1
+0 0 -1
+0
+# ---- disk: head out of range, request out of range
+4
+3
+100
+150
+3
+100
+10
+5 500
+0
+# ---- clean exit
+0

@@ -1,0 +1,4 @@
+Strategy,Placed,Failed,Internal frag KB,Unused partitions KB,Util %
+first-fit,4,P4,564,300,49.2
+best-fit,5,-,438,0,74.2
+worst-fit,4,P4,764,100,49.2

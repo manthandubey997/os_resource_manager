@@ -1,0 +1,61 @@
+{
+  "host": {
+    "host": "vm",
+    "cpus": "2",
+    "load1": "0.02",
+    "mem_total_mb": "8023",
+    "mem_used_mb": "523",
+    "mem_free_mb": "7457",
+    "disk_used_pct": "29"
+  },
+  "scheduler": {
+    "selected": "SRTF",
+    "avg_waiting": 6.6,
+    "avg_turnaround": 12.2,
+    "avg_response": 4.4,
+    "cpu_util": 100.0,
+    "throughput": 0.179,
+    "context_switches": 5,
+    "makespan": 28
+  },
+  "memory": {
+    "partition": {
+      "first": {
+        "placed": 4,
+        "internal_frag_kb": 564
+      },
+      "best": {
+        "placed": 5,
+        "internal_frag_kb": 438
+      },
+      "worst": {
+        "placed": 4,
+        "internal_frag_kb": 764
+      }
+    },
+    "paging": {
+      "FIFO": 9,
+      "LRU": 9,
+      "OPT": 8
+    }
+  },
+  "deadlock": {
+    "safe": true,
+    "safe_sequence": [
+      "P2",
+      "P4",
+      "P5",
+      "P1",
+      "P3"
+    ],
+    "cpu_order_is_safe": false
+  },
+  "disk": {
+    "FCFS": 492,
+    "SSTF": 208,
+    "SCAN": 236,
+    "C-SCAN": 353,
+    "LOOK": 208,
+    "C-LOOK": 293
+  }
+}

@@ -1,0 +1,16 @@
+Dataset,Algorithm,Avg wait,Avg TAT,Avg resp,CPU %,Throughput,Ctx sw
+dataset_main,FCFS,11.4,17.0,11.4,100.0,0.179,4
+dataset_main,SJF,8.2,13.8,8.2,100.0,0.179,4
+dataset_main,SRTF,6.6,12.2,4.4,100.0,0.179,5
+dataset_main,RR,14.6,20.2,4.6,100.0,0.179,10
+dataset_main,Priority,10.6,16.2,10.6,100.0,0.179,4
+dataset_burst,FCFS,9.6,13.4,9.6,100.0,0.263,4
+dataset_burst,SJF,3.2,7.0,3.2,100.0,0.263,4
+dataset_burst,SRTF,3.2,7.0,3.2,100.0,0.263,4
+dataset_burst,RR,6.4,10.2,4.0,100.0,0.263,7
+dataset_burst,Priority,8.2,12.0,8.2,100.0,0.263,4
+dataset_staggered,FCFS,7.38,11.38,7.38,100.0,0.25,7
+dataset_staggered,SJF,4.25,8.25,4.25,100.0,0.25,7
+dataset_staggered,SRTF,3.62,7.62,2.62,100.0,0.25,10
+dataset_staggered,RR,7.88,11.88,4.5,100.0,0.25,12
+dataset_staggered,Priority,6.88,10.88,6.88,100.0,0.25,7
